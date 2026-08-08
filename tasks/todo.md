@@ -1,0 +1,202 @@
+- [ ] Task 1: Scaffold the web app with responsive routing, theme, and a child-friendly home screen
+  - Acceptance:
+    - [ ] App opens to a simple home screen designed for a child and parent to start a lesson.
+    - [ ] Basic navigation exists for capture, practice, and progress screens.
+    - [ ] App theme and layout use large tap targets and readable text.
+  - Verify:
+    - [ ] `npm run lint`
+    - [ ] `npm test`
+    - [ ] Manual launch in a mobile browser
+  - Dependencies: None
+  - Files likely touched:
+    - `src/app/*`
+    - `src/features/home/*`
+    - `src/shared/components/*`
+  - Estimated scope: Medium
+
+- [ ] Task 2: Add lesson image import flow from camera, gallery, or file picker with basic validation and preview
+  - Acceptance:
+    - [ ] Parent can pick an image from camera or gallery.
+    - [ ] The app rejects clearly invalid inputs and shows a helpful message.
+    - [ ] Selected image is previewed before processing.
+  - Verify:
+    - [x] `npm test`
+    - [ ] Manual test of camera, gallery, and file upload on Android browser
+  - Dependencies: Task 1
+  - Files likely touched:
+    - `src/features/capture/*`
+    - `src/shared/components/*`
+    - `tests/component/*`
+  - Estimated scope: Medium
+
+- [x] Task 3: Implement the lesson extraction pipeline interface for OCR and text cleanup, with a stubbed local fallback for development
+  - Acceptance:
+    - [x] There is a service boundary for OCR and lesson cleanup.
+    - [x] The app can accept raw extracted text and normalize it into lesson data.
+    - [x] Development can proceed with a stubbed or mocked extractor.
+  - Verify:
+    - [x] `npm test`
+    - [x] Unit tests for parsing and cleanup
+  - Dependencies: Task 2
+  - Files likely touched:
+    - `src/features/lesson-parse/*`
+    - `src/shared/services/*`
+    - `tests/unit/*`
+  - Estimated scope: Medium
+
+- [ ] Task 4: Build the practice session experience for vocabulary, meanings, and short question-answer drills
+  - Acceptance:
+    - [ ] Child can move through a guided practice session one step at a time.
+    - [ ] Vocabulary, meaning, and question-answer views are distinct and easy to understand.
+    - [ ] Completion of a practice session is visible to the parent.
+  - Verify:
+    - [ ] `npm test`
+    - [ ] Component tests for practice flow
+    - [ ] Manual end-to-end session in a mobile browser
+  - Dependencies: Task 3
+  - Files likely touched:
+    - `src/features/practice/*`
+    - `src/shared/components/*`
+    - `tests/component/*`
+  - Estimated scope: Medium
+
+- [ ] Task 5: Add Gujarati support for meanings, prompts, and fallback explanations
+  - Acceptance:
+    - [ ] The app can show Gujarati assistance alongside English content.
+    - [ ] Gujarati is used to clarify difficult words or prompts without overwhelming the screen.
+    - [ ] The language support can be toggled or controlled cleanly in the UI.
+  - Verify:
+    - [ ] `npm test`
+    - [ ] Component test for bilingual display
+  - Dependencies: Task 4
+  - Files likely touched:
+    - `src/features/language-support/*`
+    - `src/features/practice/*`
+    - `tests/component/*`
+  - Estimated scope: Medium
+
+- [ ] Task 6: Add offline persistence for processed lessons using browser storage and PWA caching
+  - Acceptance:
+    - [ ] Previously processed lessons are available without a network connection.
+    - [ ] The app restores lesson content from local browser storage on reload.
+    - [ ] The offline experience has a clear fallback when storage is unavailable.
+  - Verify:
+    - [ ] `npm test`
+    - [ ] Manual offline reload test in a target mobile browser
+  - Dependencies: Task 3
+  - Files likely touched:
+    - `src/shared/services/*`
+    - `src/features/progress/*`
+    - `public/manifest.webmanifest`
+    - `tests/integration/*`
+  - Estimated scope: Medium
+
+- [x] Task 7: Add daily practice tracking, lesson completion state, and simple streak/progress feedback
+  - Acceptance:
+    - [x] The app stores completion state for lessons or sessions.
+    - [x] A parent can see basic progress such as a streak or completed sessions.
+    - [x] The child sees encouragement without clutter.
+  - Verify:
+    - [ ] `npm test`
+    - [x] Unit coverage for saving, restoring, and calculating progress
+  - Dependencies: Task 4
+  - Files likely touched:
+    - `src/features/progress/*`
+    - `src/shared/services/*`
+    - `tests/integration/*`
+  - Estimated scope: Medium
+
+- [x] Task 8: Add error states, loading states, and browser-permission fallbacks for weak OCR or incomplete lesson output
+  - Acceptance:
+    - [x] The app shows clear loading feedback while preparing a lesson image.
+    - [x] Weak OCR or incomplete output produces a helpful fallback instead of broken UI.
+    - [x] Parent-facing messages explain what to do next.
+  - Verify:
+    - [x] `npm test`
+    - [ ] Manual check of weak/empty input handling
+  - Dependencies: Task 3
+  - Files likely touched:
+    - `src/features/lesson-parse/*`
+    - `src/shared/components/*`
+    - `tests/component/*`
+  - Estimated scope: Small
+
+- [ ] Task 9: Add focused unit, component, integration, and offline tests for the capture, parsing, and practice flows
+  - Acceptance:
+    - [x] Main capture-to-practice flow is covered by an integration test.
+    - [x] Parsing and Gujarati support have unit coverage.
+    - [x] Critical error states are covered by unit and integration tests.
+    - [x] Offline lesson restoration is covered by an integration test.
+  - Verify:
+    - [x] `npm test`
+    - [ ] `npm run lint`
+    - [ ] Full manual smoke test on Android mobile browser
+  - Dependencies: Tasks 1-8
+  - Files likely touched:
+    - `tests/unit/*`
+    - `tests/component/*`
+    - `tests/integration/*`
+  - Estimated scope: Medium
+
+- [x] Task 10: Add child-friendly confidence choices, points, and encouragement to each practice session
+  - Acceptance:
+    - [x] Each card offers a simple confidence choice without requiring typed answers.
+    - [x] The completion screen shows points and reviewed-card coverage.
+    - [x] Encouragement changes based on the session result.
+  - Verify:
+    - [x] `npm test`
+    - [x] `tsc --noEmit`
+  - Dependencies: Task 7
+  - Files touched:
+    - `src/features/practice/sessionScoring.*`
+    - `src/features/practice/PracticeSession.tsx`
+    - `tests/unit/sessionScoring.test.js`
+  - Estimated scope: Medium
+
+- [x] Task 11: Add parent review/editing for extracted vocabulary and question answers
+  - Acceptance:
+    - [x] Newly processed lessons open in a parent review screen before practice.
+    - [x] Parents can correct titles, vocabulary, meanings, questions, and answers.
+    - [x] Corrections persist locally and are used by practice.
+  - Verify:
+    - [x] `npm test`
+    - [x] `tsc --noEmit`
+  - Dependencies: Tasks 3, 6
+  - Files touched:
+    - `app/review/[lessonId]/*`
+    - `src/features/lesson-parse/processedLessonStore.*`
+    - `tests/unit/processedLessonStore.test.js`
+  - Estimated scope: Medium
+
+- [x] Task 12: Add optional read-aloud support with a browser capability fallback
+  - Acceptance:
+    - [x] Practice cards offer read-aloud when browser speech synthesis is available.
+    - [x] Speech is cancelled when the practice screen closes.
+    - [x] Unsupported browsers keep the text practice flow available.
+  - Verify:
+    - [x] `npm test`
+    - [x] `tsc --noEmit`
+  - Dependencies: Task 4
+  - Files touched:
+    - `src/features/language-support/speechSupport.*`
+    - `src/features/practice/PracticeSession.tsx`
+    - `tests/unit/speechSupport.test.js`
+  - Estimated scope: Small
+
+- [ ] Task 13: Complete Android browser smoke testing and resolve production build/deployment blockers
+  - Acceptance:
+    - [ ] Camera, gallery, OCR, review, practice, and offline reopen work on a supported Android browser.
+    - [ ] Production build completes in a normal local or CI environment.
+    - [x] CI quality gate runs lint, tests, type checking, build, and high-severity dependency audit.
+    - [x] Runbook documents local verification and Android smoke-test steps.
+  - Verify:
+    - [x] `npm run verify`
+    - [ ] `npm run lint`
+    - [ ] `npm run build`
+    - [ ] Full manual smoke test on Android mobile browser
+  - Dependencies: Tasks 1-12
+  - Files touched:
+    - `README.md`
+    - `package.json`
+    - `.github/workflows/ci.yml`
+  - Estimated scope: Medium

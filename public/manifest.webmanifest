@@ -1,0 +1,18 @@
+{
+  "name": "Child Study Practice",
+  "short_name": "Study Practice",
+  "description": "A child-friendly study app for lesson images, English vocabulary, and Gujarati support.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#0f6f68",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

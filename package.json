@@ -1,0 +1,32 @@
+{
+  "name": "child-study-practice-app",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint app src --ext .ts,.tsx --no-error-on-unmatched-pattern",
+    "test": "node --test --test-concurrency=1 --test-isolation=none",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm test && npm run typecheck"
+  },
+  "dependencies": {
+    "@babel/runtime": "^8.0.0",
+    "next": "^15.5.23",
+    "react": "latest",
+    "react-dom": "latest",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.3.0",
+    "@next/swc-wasm-web": "^16.3.0",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "es-define-property": "^1.0.1",
+    "eslint": "latest",
+    "eslint-config-next": "^15.5.23",
+    "typescript": "latest"
+  }
+}
