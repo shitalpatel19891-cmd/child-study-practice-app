@@ -2,19 +2,23 @@ const {
   buildGujaratiLessonNotes,
   buildGujaratiLessonSummary,
 } = require("../language-support/gujaratiSupport");
+const { formatGujaratiVocabularyMeaning } = require("../language-support/vocabularyGujarati");
 
 const fallbackVocabulary = [
   {
     word: "lesson",
     meaning: "The school page or topic you are learning.",
+    gujaratiMeaning: "પાઠ",
   },
   {
     word: "word",
     meaning: "A small unit of language with meaning.",
+    gujaratiMeaning: "શબ્દ",
   },
   {
     word: "answer",
     meaning: "What you say after a question.",
+    gujaratiMeaning: "જવાબ",
   },
 ];
 
@@ -123,6 +127,7 @@ function buildVocabulary(text) {
     vocabulary.push({
       word: token,
       meaning: `A useful word from the lesson: ${token}.`,
+      gujaratiMeaning: formatGujaratiVocabularyMeaning(token),
     });
 
     if (vocabulary.length === 5) {

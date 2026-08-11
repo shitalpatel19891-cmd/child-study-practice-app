@@ -4,6 +4,7 @@ function createPracticeCards(lesson) {
     type: "vocabulary",
     title: item.word,
     prompt: item.meaning,
+    gujaratiMeaning: item.gujaratiMeaning,
   }));
 
   const questionCards = (lesson.questions || []).map((item, index) => ({

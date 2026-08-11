@@ -73,7 +73,7 @@ function buildGujaratiPracticeSupport(card) {
   if (card.type === "vocabulary") {
     return {
       label: "શબ્દ મદદ",
-      copy: translatePhrase(card.prompt),
+      copy: card.gujaratiMeaning || translatePhrase(card.prompt),
     };
   }
 

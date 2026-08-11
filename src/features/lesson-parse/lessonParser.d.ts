@@ -1,6 +1,7 @@
 export type LessonVocabularyItem = {
   word: string;
   meaning: string;
+  gujaratiMeaning?: string;
 };
 
 export type LessonQuestion = {

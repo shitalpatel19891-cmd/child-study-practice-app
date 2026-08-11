@@ -25,6 +25,17 @@ test("buildGujaratiPracticeSupport creates Gujarati helper text for vocabulary c
   assert.equal(support.copy, "પાઠમાંથી એક ઉપયોગી શબ્દ: solar.");
 });
 
+test("buildGujaratiPracticeSupport uses the verified Gujarati vocabulary meaning", () => {
+  const support = buildGujaratiPracticeSupport({
+    type: "vocabulary",
+    prompt: "A useful word from the lesson: water.",
+    title: "water",
+    gujaratiMeaning: "પાણી",
+  });
+
+  assert.equal(support.copy, "પાણી");
+});
+
 test("buildGujaratiPracticeSupport creates Gujarati helper text for question cards", () => {
   const support = buildGujaratiPracticeSupport({
     type: "question",

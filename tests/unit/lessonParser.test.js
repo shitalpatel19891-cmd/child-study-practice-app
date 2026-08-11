@@ -47,3 +47,12 @@ test("buildVocabulary and buildQuestions can be used independently by later OCR 
   assert.equal(questions.length, 2);
   assert.equal(questions[0].question, 'What is the main idea of "Space"?');
 });
+
+test("buildVocabulary supplies Gujarati meanings for known lesson words", () => {
+  const vocabulary = buildVocabulary("Plants need water and sunlight.");
+  const water = vocabulary.find((item) => item.word === "water");
+  const sunlight = vocabulary.find((item) => item.word === "sunlight");
+
+  assert.equal(water.gujaratiMeaning, "પાણી");
+  assert.equal(sunlight.gujaratiMeaning, "સૂર્યપ્રકાશ");
+});
